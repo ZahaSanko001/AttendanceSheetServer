@@ -1,0 +1,137 @@
+### Variables
+@baseUrl = http://localhost:8080/api/teachers
+@contentType = application/json
+
+### Health Check (This will return 404 since you don't have this endpoint)
+# GET {{baseUrl}}/health
+
+###
+
+### Test Basic Connectivity
+# You can test if your server is running by trying an invalid endpoint
+GET {{baseUrl}}/test
+
+###
+
+### Teacher Signup - Valid
+POST {{baseUrl}}/signup
+Content-Type: {{contentType}}
+
+{
+  "name": "Johnn Doe",
+  "email": "johnl.doe@school.com",
+  "passphrase": "password123"
+}
+
+###
+
+### Teacher Signup - Another User
+POST {{baseUrl}}/signup
+Content-Type: {{contentType}}
+
+{
+  "name": "Jane Smith",
+  "email": "jane.smith@school.com",
+  "passphrase": "securepass456"
+}
+
+###
+
+### Teacher Login - Valid Credentials
+POST {{baseUrl}}/login
+Content-Type: {{contentType}}
+
+{
+  "email": "john.doe@school.com",
+  "passphrase": "password123"
+}
+
+###
+
+### Teacher Login - Second User
+POST {{baseUrl}}/login
+Content-Type: {{contentType}}
+
+{
+  "email": "jane.smith@school.com",
+  "passphrase": "securepass456"
+}
+
+###
+
+### Signup - Missing Email
+POST {{baseUrl}}/signup
+Content-Type: {{contentType}}
+
+{
+  "name": "Test User",
+  "passphrase": "password123"
+}
+
+###
+
+### Signup - Missing Password  
+POST {{baseUrl}}/signup
+Content-Type: {{contentType}}
+
+{
+  "name": "Test User",
+  "email": "test@school.com"
+}
+
+###
+
+### Signup - Weak Password
+POST {{baseUrl}}/signup
+Content-Type: {{contentType}}
+
+{
+  "name": "Weak Pass User",
+  "email": "weak@school.com",
+  "passphrase": "123"
+}
+
+###
+
+### Signup - Duplicate Email (run after first signup)
+POST {{baseUrl}}/signup
+Content-Type: {{contentType}}
+
+{
+  "name": "Duplicate User",
+  "email": "john.doe@school.com",
+  "passphrase": "anotherpass"
+}
+
+###
+
+### Login - Invalid Email
+POST {{baseUrl}}/login
+Content-Type: {{contentType}}
+
+{
+  "email": "wrong@email.com",
+  "passphrase": "password123"
+}
+
+###
+
+### Login - Invalid Password
+POST {{baseUrl}}/login
+Content-Type: {{contentType}}
+
+{
+  "email": "john.doe@school.com",
+  "passphrase": "wrongpassword"
+}
+
+###
+
+### Login - Empty Credentials
+POST {{baseUrl}}/login
+Content-Type: {{contentType}}
+
+{
+  "email": "",
+  "passphrase": ""
+}
