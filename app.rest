@@ -1,14 +1,8 @@
-### Variables
 @baseUrl = http://localhost:8080/api/teachers
 @contentType = application/json
 
-### Health Check (This will return 404 since you don't have this endpoint)
 # GET {{baseUrl}}/health
 
-###
-
-### Test Basic Connectivity
-# You can test if your server is running by trying an invalid endpoint
 GET {{baseUrl}}/test
 
 ###
@@ -18,9 +12,9 @@ POST {{baseUrl}}/signup
 Content-Type: {{contentType}}
 
 {
-  "name": "Johnn Doe",
-  "email": "johnl.doe@school.com",
-  "passphrase": "password123"
+  "name": "Johny Joestar",
+  "email": "johny.joestar@jojo.com",
+  "passphrase": "Tusk0000"
 }
 
 ###
@@ -37,13 +31,34 @@ Content-Type: {{contentType}}
 
 ###
 
-### Teacher Login - Valid Credentials
+### Teacher Login - Valid Cred
 POST {{baseUrl}}/login
 Content-Type: {{contentType}}
 
 {
   "email": "john.doe@school.com",
   "passphrase": "password123"
+}
+
+###
+POST {{baseUrl}}/signup
+Content-Type: {{contentType}}
+
+{
+  "name": "Funny Valentine",
+  "email": "valentine@gmail.com",
+  "passphrase": "DirtyDeeds"
+}
+
+###
+
+### Teacher Login - Valid Cred
+POST {{baseUrl}}/login
+Content-Type: {{contentType}}
+
+{
+  "email": "valentine@gmail.com",
+  "passphrase": "DirtyDeeds"
 }
 
 ###
@@ -93,7 +108,7 @@ Content-Type: {{contentType}}
 
 ###
 
-### Signup - Duplicate Email (run after first signup)
+### Signup - Duplicate Email 
 POST {{baseUrl}}/signup
 Content-Type: {{contentType}}
 
@@ -127,7 +142,7 @@ Content-Type: {{contentType}}
 
 ###
 
-### Login - Empty Credentials
+### Login - Empty Cred
 POST {{baseUrl}}/login
 Content-Type: {{contentType}}
 

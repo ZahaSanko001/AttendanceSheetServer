@@ -36,9 +36,15 @@ public class StudentController {
 
             return studentRepo.findByStudentIdAndCourse_CodeAndUuid(studentId, code, uuid);
         }
-
+    
+    @GetMapping("/verify")
+    public List<Student> verifyStudents(@RequestParam String code, @RequestParam List<String> uuids) {
+        return studentRepo.findByCourse_CodeAndUuidIn(code, uuids);
+    }
+    
     @PostMapping
     public Student createStudent(@RequestBody Student student) {
         return studentRepo.save(student);
     }
+
 }
